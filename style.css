@@ -1,0 +1,331 @@
+:root {
+    --bg-color: #000000;
+    --border-color: #222222;
+    --text-color: #ffffff;
+    --text-dim: #999999;
+    --accent-color: #ffffff;
+    --code-color: #555555;
+    --transition-speed: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Base UI Elements */
+.bg-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(to right, #0a0a0a 1px, transparent 1px),
+        linear-gradient(to bottom, #0a0a0a 1px, transparent 1px);
+    background-size: 100px 100px; /* Larger grid for TV scale */
+    z-index: -1;
+}
+
+.deck-container {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    width: 92%;
+    max-width: 1400px;
+    height: 85%; /* Slightly taller */
+    padding: 4rem 5rem; /* Reduced slightly to prevent overlap */
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-speed) ease, transform var(--transition-speed) ease;
+    transform: translateX(30px);
+    overflow-y: auto; /* Prevent overlapping content */
+    scrollbar-width: thin;
+    scrollbar-color: #333 black;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.slide.prev {
+    opacity: 0;
+    transform: translateX(-30px);
+}
+
+/* Typography for TV Clarity */
+h1 {
+    font-size: 5rem; /* Massive title */
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -3px;
+    margin-bottom: 2.5rem;
+    font-family: 'Inter', sans-serif;
+    line-height: 0.95;
+}
+
+h2 {
+    font-size: 2rem; /* Clearer sub-headings */
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 3rem;
+    color: var(--text-color);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+h2::before {
+    content: "// ";
+    color: #444;
+}
+
+p {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+    margin-bottom: 2.5rem;
+    max-width: 900px;
+}
+
+/* Reset margins inside specific containers */
+.feature-item p,
+.comparison-box p,
+.chart-container p,
+.slide-visual-container p {
+    margin-bottom: 0;
+}
+
+.feature-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4rem; /* More space between items */
+    border-top: 1px solid var(--border-color);
+    padding-top: 3rem;
+    margin-top: auto;
+}
+
+.feature-item {
+    position: relative;
+}
+
+.feature-item strong {
+    display: block;
+    color: var(--text-color);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.2rem; /* Scaled up strong labels */
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.feature-item p {
+    font-size: 1.1rem; /* Scaled up descriptions */
+    margin-bottom: 0;
+    line-height: 1.5;
+    color: #777;
+    max-width: 100%;
+}
+
+/* Meta Labels */
+.slide-index {
+    font-family: 'JetBrains Mono', monospace;
+    color: #444;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+}
+
+/* Massive Controls for Easy Access */
+.controls {
+    position: fixed;
+    bottom: 4rem;
+    right: 6rem;
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border-color);
+    background: black;
+}
+
+.btn {
+    background: transparent;
+    color: var(--text-color);
+    border: none;
+    padding: 1.5rem 2.5rem;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    transition: all 0.2s ease;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: white;
+    color: black;
+}
+
+#prevBtn {
+    border-right: 1px solid var(--border-color);
+}
+
+/* Progress */
+.progress-bar-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px; /* Thicker bar */
+    background: #0a0a0a;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--text-color);
+    width: 0;
+    transition: width 0.3s ease;
+}
+
+.slide-number {
+    position: fixed;
+    bottom: 4rem;
+    left: 6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    color: #444;
+}
+
+/* Visual Elements */
+.slide-visual-container {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    margin-top: auto;
+}
+
+.visual-image {
+    flex: 1;
+    border: 1px solid var(--border-color);
+    padding: 1rem;
+}
+
+.visual-image img {
+    width: 100%;
+    height: auto;
+    filter: grayscale(1) contrast(1.2);
+}
+
+.chart-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.chart-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.chart-label {
+    width: 120px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--code-color);
+}
+
+.chart-bar-bg {
+    flex: 1;
+    height: 30px;
+    background: #111;
+    border: 1px solid #222;
+    position: relative;
+}
+
+.chart-bar-fill {
+    height: 100%;
+    background: white;
+    transition: width 1s ease-out;
+}
+
+.chart-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    width: 60px;
+    text-align: right;
+}
+
+/* Comparison Grid */
+.comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.comparison-box {
+    border: 1px solid var(--border-color);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: rgba(255,255,255,0.02);
+    transition: all 0.3s ease;
+}
+
+.comparison-box:hover {
+    border-color: #444;
+    background: rgba(255,255,255,0.05);
+}
+
+.comparison-box.before {
+    background: #050505;
+    color: #444;
+    border-style: dashed;
+}
+
+.comparison-box.after {
+    border-color: white;
+    background: rgba(255,255,255,0.05);
+}
+
+.comparison-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    color: #555;
+    letter-spacing: 2px;
+}
+
+.analogy-text {
+    font-style: italic;
+    color: var(--accent-color);
+    border-left: 4px solid white;
+    padding-left: 1.5rem;
+    margin-bottom: 3rem;
+}
